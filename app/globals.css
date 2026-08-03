@@ -5,12 +5,14 @@
   --background: #faf6ef;
   --foreground: #2a2420;
   --accent: #b5592e;
+  --grinbuck: #4a7c2f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-grinbuck: var(--grinbuck);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

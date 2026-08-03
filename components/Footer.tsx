@@ -11,7 +11,7 @@ export default function Footer() {
       >
         Powered by{" "}
         <span className="text-foreground">grin</span>
-        <span className="text-green-600">buck</span>
+        <span className="text-grinbuck">buck</span>
       </a>
       <p>Alokesh Banerjee &copy; {year}</p>
     </footer>

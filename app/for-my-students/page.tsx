@@ -12,7 +12,7 @@ export default function ForMyStudentsPage() {
       {affiliations.length > 0 && (
         <section className="mt-10">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
-            Academic Roles
+            Past Academic Roles
           </h2>
           <ul className="mt-4 flex flex-col gap-2">
             {affiliations.map((entry, index) => (
@@ -30,7 +30,11 @@ export default function ForMyStudentsPage() {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
             Lectures &amp; Resources
           </h2>
-          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+          <p className="mt-3 text-foreground/80">
+            While I no longer teach actively, the material from those years is still here for
+            anyone who finds it useful.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {materials.map((entry, index) => (
               <article
                 key={index}
