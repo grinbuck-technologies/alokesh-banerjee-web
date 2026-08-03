@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { auth, isAdminEmail } from "@/lib/auth";
+import { getEffectiveAdminEmail, isAdminEmail } from "@/lib/auth";
 import { getFile, updateFile, putFile } from "@/lib/github";
 
 export type Section = "journey" | "students" | "bio";
@@ -19,8 +19,8 @@ const SECTION_ROUTES: Record<Section, string> = {
 };
 
 async function requireAdmin(): Promise<void> {
-  const session = await auth();
-  if (!isAdminEmail(session?.user?.email)) {
+  const email = await getEffectiveAdminEmail();
+  if (!isAdminEmail(email)) {
     throw new Error("Not authorized");
   }
 }
