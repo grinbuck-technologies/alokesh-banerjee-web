@@ -13,13 +13,22 @@ const EMAIL = "banerjee.alokesh@gmail.com";
 const linkClass = (active: boolean) =>
   active ? "font-semibold text-accent" : "text-foreground/60 hover:text-accent";
 
-export default function Nav() {
+interface NavProps {
+  onLogoClick?: () => void;
+}
+
+export default function Nav({ onLogoClick }: NavProps) {
   const pathname = usePathname();
 
   return (
     <nav className="sticky top-0 z-10 flex items-center justify-between border-b border-foreground/10 bg-background/90 px-6 py-4 backdrop-blur">
-      <Link href="/" className="font-semibold text-foreground">
-        Alokesh Banerjee
+      <Link
+        href="/"
+        onClick={onLogoClick}
+        aria-label="Alokesh Banerjee — home"
+        className="font-semibold text-foreground"
+      >
+        AB
       </Link>
       <ul className="flex gap-6 text-sm">
         {pageLinks.map((link) => (

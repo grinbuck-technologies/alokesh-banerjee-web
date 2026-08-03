@@ -6,6 +6,7 @@
   --foreground: #2a2420;
   --accent: #b5592e;
   --grinbuck: oklch(0.424 0.112 145.6);
+  --curtain: #1c1713;
 }
 
 @theme inline {
@@ -13,6 +14,7 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-grinbuck: var(--grinbuck);
+  --color-curtain: var(--curtain);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -21,4 +23,46 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes curtain-overlay-fade {
+  0% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes curtain-text-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-curtain-overlay {
+  animation: curtain-overlay-fade 1.6s ease forwards;
+}
+
+.intro-curtain-text {
+  animation: curtain-text-reveal 1.6s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain-overlay,
+  .intro-curtain-text {
+    animation-duration: 0.01s;
+  }
 }
