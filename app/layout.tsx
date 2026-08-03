@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Alokesh Banerjee",
   description:
-    "Alokesh Banerjee — three decades in industry, now building Machhli Baba Fries and Organic-shop.in, and teaching at IISWBM and the University of Calcutta.",
+    "Alokesh Banerjee — three decades in industry, now building Machhli Baba Fries and QPQuintet, and teaching at IISWBM and the University of Calcutta.",
 };
 
 export default function RootLayout({

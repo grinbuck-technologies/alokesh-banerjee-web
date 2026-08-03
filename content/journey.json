@@ -3,36 +3,64 @@
     "type": "education",
     "title": "B.Sc, Chemistry",
     "org": "Presidency University",
-    "dates": "",
+    "dates": "1985–1988",
     "description": ""
   },
   {
     "type": "education",
     "title": "M.Tech, Polymers",
     "org": "University of Calcutta",
-    "dates": "",
+    "dates": "1988–1991",
     "description": ""
   },
   {
     "type": "education",
     "title": "MBA, Marketing",
     "org": "IISWBM",
-    "dates": "",
+    "dates": "1998–1999",
     "description": ""
   },
   {
     "type": "education",
     "title": "Advanced Management Programme (AMP)",
     "org": "IIM Ahmedabad",
-    "dates": "",
+    "dates": "2006",
     "description": ""
   },
   {
     "type": "education",
     "title": "Executive Development Programme (EDP)",
     "org": "IIM Bangalore",
-    "dates": "",
+    "dates": "2011",
     "description": ""
+  },
+  {
+    "type": "career",
+    "title": "Product Manager",
+    "org": "Dunlop Tire",
+    "dates": "1993–1997",
+    "description": "Product planning and marketing (previously Branch Manager, Pune)."
+  },
+  {
+    "type": "career",
+    "title": "Marketing and Planning Manager",
+    "org": "Bridgestone",
+    "dates": "1997–2001",
+    "description": "Designed and implemented Bridgestone's marketing plans across India (previously Regional Sales Manager, East & North)."
+  },
+  {
+    "type": "career",
+    "title": "Regional Sales Manager, East",
+    "org": "Lafarge",
+    "dates": "2001–2003",
+    "description": ""
+  },
+  {
+    "type": "career",
+    "title": "Chief – Marketing",
+    "org": "Lafarge",
+    "dates": "2003–2006",
+    "description": "Led the innovation of \"Concreto,\" a premium offering that grew the bottom line by 20%; led a team of ten in setting marketing strategy, brand communication, and R&D liaison for new products."
   },
   {
     "type": "career",
@@ -40,27 +68,6 @@
     "org": "United Spirits / Diageo",
     "dates": "",
     "description": "Head of North East India, National Head of Customer Marketing, AVP Marketing & Board Director of United Mohun Bagan Football Team"
-  },
-  {
-    "type": "career",
-    "title": "",
-    "org": "Lafarge",
-    "dates": "",
-    "description": ""
-  },
-  {
-    "type": "career",
-    "title": "",
-    "org": "Bridgestone",
-    "dates": "",
-    "description": ""
-  },
-  {
-    "type": "career",
-    "title": "",
-    "org": "Dunlop Tire",
-    "dates": "",
-    "description": ""
   },
   {
     "type": "career",
@@ -72,7 +79,7 @@
   {
     "type": "career",
     "title": "Founder",
-    "org": "Organic-shop.in",
+    "org": "QPQuintet",
     "dates": "",
     "description": ""
   }

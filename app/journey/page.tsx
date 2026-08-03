@@ -6,59 +6,47 @@ export default function JourneyPage() {
   const career = entries.filter((entry) => entry.type === "career");
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
-      <h1 className="text-2xl font-semibold">Journey</h1>
+    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-20">
+      <h1 className="font-serif text-3xl font-semibold text-foreground">Journey</h1>
 
-      <section className="mt-10">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
-          Education
-        </h2>
-        <ul className="mt-4 flex flex-col gap-6">
-          {education.map((entry, index) => (
-            <JourneyItem key={index} entry={entry} />
-          ))}
-        </ul>
-      </section>
+      <div className="mt-12">
+        <Timeline entries={education} />
+      </div>
 
-      <section className="mt-12">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
-          Career
-        </h2>
-        <ul className="mt-4 flex flex-col gap-6">
-          {career.map((entry, index) => (
-            <JourneyItem key={index} entry={entry} />
-          ))}
-        </ul>
-      </section>
+      <p className="my-14 border-l-2 border-accent/40 pl-6 text-lg italic leading-8 text-foreground/80">
+        Chemistry and polymers taught me how things are built. Business school taught me how
+        they&apos;re sold. Everything after was putting the two together.
+      </p>
+
+      <Timeline entries={career} />
     </main>
   );
 }
 
-function JourneyItem({ entry }: { entry: JourneyEntry }) {
+function Timeline({ entries }: { entries: JourneyEntry[] }) {
   return (
-    <li>
-      <div className="flex flex-wrap items-baseline gap-x-2">
-        {entry.title && <span className="font-medium">{entry.title}</span>}
-        <span
-          className={
-            entry.title
-              ? "text-foreground/70"
-              : "font-medium"
-          }
-        >
-          {entry.org}
-        </span>
-        {entry.dates && (
-          <span className="text-sm text-foreground/50">
-            {entry.dates}
-          </span>
-        )}
-      </div>
-      {entry.description && (
-        <p className="mt-1 text-sm text-foreground/70">
-          {entry.description}
-        </p>
-      )}
-    </li>
+    <ol className="relative border-l-2 border-foreground/15 pl-8">
+      {entries.map((entry, index) => (
+        <li key={index} className="relative pb-14 last:pb-0">
+          <span className="absolute -left-8 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-accent bg-background" />
+          {entry.dates && (
+            <p className="font-serif text-2xl font-semibold text-accent">{entry.dates}</p>
+          )}
+          <p
+            className={
+              entry.dates
+                ? "mt-1 text-lg font-medium text-foreground"
+                : "text-lg font-medium text-foreground"
+            }
+          >
+            {entry.title || entry.org}
+          </p>
+          {entry.title && <p className="text-sm text-foreground/60">{entry.org}</p>}
+          {entry.description && (
+            <p className="mt-3 max-w-prose text-foreground/80">{entry.description}</p>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }

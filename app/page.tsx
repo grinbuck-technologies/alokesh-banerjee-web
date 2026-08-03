@@ -10,6 +10,28 @@ export default function Home() {
         {paragraphs.map((paragraph, index) => (
           <p key={index} className="text-lg leading-8 text-foreground/90">
             {paragraph}
+            {index === 2 && (
+              <>
+                {" "}
+                <a
+                  href="https://qpquintet.ca"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline"
+                >
+                  QPQuintet
+                </a>
+                {" · "}
+                <a
+                  href="https://machhlibabafries.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline"
+                >
+                  Machhli Baba Fries
+                </a>
+              </>
+            )}
           </p>
         ))}
       </main>

@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
+const pageLinks = [
   { href: "/journey", label: "Journey" },
   { href: "/for-my-students", label: "For My Students" },
-  { href: "/contact", label: "Contact" },
-  { href: "/admin", label: "Admin" },
 ];
+
+const EMAIL = "banerjee.alokesh@gmail.com";
+
+const linkClass = (active: boolean) =>
+  active ? "font-semibold text-accent" : "text-foreground/60 hover:text-accent";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -19,23 +22,23 @@ export default function Nav() {
         Alokesh Banerjee
       </Link>
       <ul className="flex gap-6 text-sm">
-        {links.map((link) => {
-          const active = pathname === link.href;
-          return (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={
-                  active
-                    ? "font-semibold text-accent"
-                    : "text-foreground/60 hover:text-accent"
-                }
-              >
-                {link.label}
-              </Link>
-            </li>
-          );
-        })}
+        {pageLinks.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className={linkClass(pathname === link.href)}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+        <li>
+          <a href={`mailto:${EMAIL}`} className={linkClass(false)}>
+            Contact
+          </a>
+        </li>
+        <li>
+          <Link href="/admin" className={linkClass(pathname === "/admin")}>
+            Admin
+          </Link>
+        </li>
       </ul>
     </nav>
   );
