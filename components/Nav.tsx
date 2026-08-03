@@ -43,11 +43,6 @@ export default function Nav({ onLogoClick }: NavProps) {
             Contact
           </a>
         </li>
-        <li>
-          <Link href="/admin" className={linkClass(pathname === "/admin")}>
-            Admin
-          </Link>
-        </li>
       </ul>
     </nav>
   );
