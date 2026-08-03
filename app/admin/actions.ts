@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { auth } from "@/lib/auth";
-import { getFile, updateFile } from "@/lib/github";
+import { auth, isAdminEmail } from "@/lib/auth";
+import { getFile, updateFile, putFile } from "@/lib/github";
 
 export type Section = "journey" | "students" | "bio";
 
@@ -20,7 +20,7 @@ const SECTION_ROUTES: Record<Section, string> = {
 
 async function requireAdmin(): Promise<void> {
   const session = await auth();
-  if (!session?.user || session.user.email !== process.env.ADMIN_EMAIL) {
+  if (!isAdminEmail(session?.user?.email)) {
     throw new Error("Not authorized");
   }
 }
@@ -77,4 +77,56 @@ export async function deleteEntry(section: Section, formData: FormData) {
   await updateFile(path, writeList(section, list), sha, `Delete entry from ${section}`);
   revalidatePath("/admin");
   revalidatePath(SECTION_ROUTES[section]);
+}
+
+export async function updateEntry(section: Section, index: number, formData: FormData) {
+  await requireAdmin();
+  const path = SECTION_PATHS[section];
+  const { data, sha } = await getFile<unknown>(path);
+  const list = readList(section, data);
+  const updates = entryFromFormData(section, formData);
+  // Merge rather than replace so fields the form doesn't touch (like a
+  // journey entry's image, set via a separate upload action) survive.
+  list[index] =
+    section === "bio" ? updates : { ...(list[index] as object), ...(updates as object) };
+  await updateFile(path, writeList(section, list), sha, `Update entry in ${section}`);
+  revalidatePath("/admin");
+  revalidatePath(SECTION_ROUTES[section]);
+}
+
+export async function uploadJourneyImage(index: number, formData: FormData) {
+  await requireAdmin();
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) {
+    throw new Error("No file provided");
+  }
+
+  const base64 = Buffer.from(await file.arrayBuffer()).toString("base64");
+  const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "-");
+  const fileName = `${Date.now()}-${safeName}`;
+  const publicUrl = `/images/journey/${fileName}`;
+
+  await putFile(`public${publicUrl}`, base64, `Add image for journey entry ${index}`);
+
+  const path = SECTION_PATHS.journey;
+  const { data, sha } = await getFile<unknown>(path);
+  const list = readList("journey", data);
+  list[index] = { ...(list[index] as object), image: publicUrl };
+  await updateFile(path, writeList("journey", list), sha, `Attach image to journey entry ${index}`);
+
+  revalidatePath("/admin");
+  revalidatePath(SECTION_ROUTES.journey);
+}
+
+export async function removeJourneyImage(index: number) {
+  await requireAdmin();
+  const path = SECTION_PATHS.journey;
+  const { data, sha } = await getFile<unknown>(path);
+  const list = readList("journey", data);
+  const entry: Record<string, unknown> = { ...(list[index] as object) };
+  delete entry.image;
+  list[index] = entry;
+  await updateFile(path, writeList("journey", list), sha, `Remove image from journey entry ${index}`);
+  revalidatePath("/admin");
+  revalidatePath(SECTION_ROUTES.journey);
 }

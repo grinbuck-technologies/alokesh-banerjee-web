@@ -35,6 +35,35 @@ export async function getFile<T>(path: string): Promise<GithubFile<T>> {
   return { data: JSON.parse(content) as T, sha: json.sha as string };
 }
 
+/**
+ * Low-level write primitive: PUTs pre-encoded base64 content to the GitHub
+ * Contents API. Omit `sha` to create a new file; pass it to overwrite one.
+ * Used directly for binary writes (images) and via `updateFile` for JSON.
+ */
+export async function putFile(
+  path: string,
+  base64Content: string,
+  message: string,
+  sha?: string,
+): Promise<void> {
+  const res = await fetch(contentsUrl(path), {
+    method: "PUT",
+    headers: { ...authHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message,
+      content: base64Content,
+      ...(sha ? { sha } : {}),
+      branch: process.env.GITHUB_BRANCH || "main",
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error(
+      `GitHub putFile failed for ${path}: ${res.status} ${await res.text()}`,
+    );
+  }
+}
+
 export async function updateFile(
   path: string,
   data: unknown,
@@ -45,21 +74,5 @@ export async function updateFile(
     JSON.stringify(data, null, 2) + "\n",
     "utf-8",
   ).toString("base64");
-
-  const res = await fetch(contentsUrl(path), {
-    method: "PUT",
-    headers: { ...authHeaders(), "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message,
-      content,
-      sha,
-      branch: process.env.GITHUB_BRANCH || "main",
-    }),
-  });
-
-  if (!res.ok) {
-    throw new Error(
-      `GitHub updateFile failed for ${path}: ${res.status} ${await res.text()}`,
-    );
-  }
+  await putFile(path, content, message, sha);
 }

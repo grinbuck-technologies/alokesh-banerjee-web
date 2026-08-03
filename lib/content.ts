@@ -10,6 +10,7 @@ export interface JourneyEntry {
   org: string;
   dates: string;
   description: string;
+  image?: string;
 }
 
 export type StudentResourceType = "lecture" | "resource" | "affiliation";
