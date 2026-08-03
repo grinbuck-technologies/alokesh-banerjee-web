@@ -5,7 +5,7 @@
   --background: #faf6ef;
   --foreground: #2a2420;
   --accent: #b5592e;
-  --grinbuck: #4a7c2f;
+  --grinbuck: oklch(0.424 0.112 145.6);
 }
 
 @theme inline {
