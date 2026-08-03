@@ -1,44 +1,60 @@
-import { getStudents, type StudentResourceType } from "@/lib/content";
-
-const typeLabels: Record<StudentResourceType, string> = {
-  lecture: "Lecture",
-  resource: "Resource",
-  affiliation: "Affiliation",
-};
+import { getStudents } from "@/lib/content";
 
 export default function ForMyStudentsPage() {
   const resources = getStudents();
+  const affiliations = resources.filter((entry) => entry.type === "affiliation");
+  const materials = resources.filter((entry) => entry.type !== "affiliation");
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <h1 className="text-2xl font-semibold">For My Students</h1>
-      <ul className="mt-8 flex flex-col gap-6">
-        {resources.map((resource, index) => (
-          <li key={index}>
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-medium">{resource.title}</span>
-              <span className="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-500">
-                {typeLabels[resource.type] ?? resource.type}
-              </span>
-            </div>
-            {resource.description && (
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                {resource.description}
-              </p>
-            )}
-            {resource.url && (
-              <a
-                href={resource.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-block text-sm text-zinc-700 underline dark:text-zinc-300"
+
+      {affiliations.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+            Academic Roles
+          </h2>
+          <ul className="mt-4 flex flex-col gap-2">
+            {affiliations.map((entry, index) => (
+              <li key={index} className="text-sm text-foreground/80">
+                <span className="font-medium text-foreground">{entry.title}</span>
+                {entry.description && <> — {entry.description}</>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {materials.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+            Lectures &amp; Resources
+          </h2>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            {materials.map((entry, index) => (
+              <article
+                key={index}
+                className="flex flex-col gap-2 rounded-lg border border-foreground/10 p-5"
               >
-                {resource.url}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
+                <h3 className="font-medium text-foreground">{entry.title}</h3>
+                {entry.description && (
+                  <p className="text-sm text-foreground/70">{entry.description}</p>
+                )}
+                {entry.url && (
+                  <a
+                    href={entry.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto text-sm font-medium text-accent hover:underline"
+                  >
+                    View slides &rarr;
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

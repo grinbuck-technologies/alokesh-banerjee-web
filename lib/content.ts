@@ -17,7 +17,7 @@ export type StudentResourceType = "lecture" | "resource" | "affiliation";
 export interface StudentResource {
   title: string;
   type: StudentResourceType;
-  url: string;
+  url?: string;
   description: string;
 }
 

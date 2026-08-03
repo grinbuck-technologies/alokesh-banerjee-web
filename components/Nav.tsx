@@ -14,8 +14,8 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-10 flex items-center justify-between border-b border-black/10 bg-white/90 px-6 py-4 backdrop-blur dark:border-white/10 dark:bg-black/90">
-      <Link href="/" className="font-semibold">
+    <nav className="sticky top-0 z-10 flex items-center justify-between border-b border-foreground/10 bg-background/90 px-6 py-4 backdrop-blur">
+      <Link href="/" className="font-semibold text-foreground">
         Alokesh Banerjee
       </Link>
       <ul className="flex gap-6 text-sm">
@@ -27,8 +27,8 @@ export default function Nav() {
                 href={link.href}
                 className={
                   active
-                    ? "font-semibold text-black dark:text-white"
-                    : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white"
+                    ? "font-semibold text-accent"
+                    : "text-foreground/60 hover:text-accent"
                 }
               >
                 {link.label}

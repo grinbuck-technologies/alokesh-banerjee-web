@@ -1,14 +1,36 @@
 [
   {
-    "title": "Faculty, IISWBM",
     "type": "affiliation",
-    "url": "",
-    "description": ""
+    "title": "Faculty, IISWBM",
+    "description": "Strategy & Business Policy — MBA (Day & Evening)"
   },
   {
-    "title": "Faculty, University of Calcutta",
     "type": "affiliation",
-    "url": "",
-    "description": ""
+    "title": "Faculty, University of Calcutta",
+    "description": "Strategy & Business Policy — Guest Faculty"
+  },
+  {
+    "type": "lecture",
+    "title": "Portfolio Management Tools",
+    "url": "https://www.slideserve.com/eulalie/portfolio-management-tools",
+    "description": "BCG Matrix, GE/McKinsey Matrix, Shell Directional Policy Matrix — strategic portfolio planning frameworks — 38 slides."
+  },
+  {
+    "type": "lecture",
+    "title": "Beyond Marketing: Customer Relationship Management (CRM)",
+    "url": "https://www.slideserve.com/reese-norman/beyond-marketing-customer-relationship-management-crm-powerpoint-ppt-presentation",
+    "description": "CRM components, strategies, best practices, and ROI — session delivered on relationship marketing beyond transactional selling."
+  },
+  {
+    "type": "lecture",
+    "title": "Growth",
+    "url": "https://www.slideserve.com/kory/growth",
+    "description": "Organic vs. inorganic growth strategy, Ansoff's Matrix, integrative and diversification growth."
+  },
+  {
+    "type": "lecture",
+    "title": "An Introduction to Integrated Marketing Communications (IMC)",
+    "url": "https://www.slideserve.com/alva/an-introduction-to-marketing-powerpoint-ppt-presentation",
+    "description": "Foundations of IMC — definitions, principles, and core marketing communication strategy."
   }
 ]

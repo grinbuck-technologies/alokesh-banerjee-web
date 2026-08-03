@@ -10,7 +10,7 @@ export default function JourneyPage() {
       <h1 className="text-2xl font-semibold">Journey</h1>
 
       <section className="mt-10">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
           Education
         </h2>
         <ul className="mt-4 flex flex-col gap-6">
@@ -21,7 +21,7 @@ export default function JourneyPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
           Career
         </h2>
         <ul className="mt-4 flex flex-col gap-6">
@@ -42,20 +42,20 @@ function JourneyItem({ entry }: { entry: JourneyEntry }) {
         <span
           className={
             entry.title
-              ? "text-zinc-600 dark:text-zinc-400"
+              ? "text-foreground/70"
               : "font-medium"
           }
         >
           {entry.org}
         </span>
         {entry.dates && (
-          <span className="text-sm text-zinc-500 dark:text-zinc-500">
+          <span className="text-sm text-foreground/50">
             {entry.dates}
           </span>
         )}
       </div>
       {entry.description && (
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-foreground/70">
           {entry.description}
         </p>
       )}
