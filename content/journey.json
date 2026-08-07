@@ -4,35 +4,45 @@
     "title": "B.Sc, Chemistry",
     "org": "Presidency University",
     "dates": "1985–1988",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/presidency-logo.svg",
+    "photo": "/images/journey/presidency-photo.jpeg"
   },
   {
     "type": "education",
     "title": "M.Tech, Polymers",
     "org": "University of Calcutta",
     "dates": "1988–1991",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/unicalcutta-logo.svg",
+    "photo": "/images/journey/unicalcutta-photo.jpg"
   },
   {
     "type": "education",
     "title": "MBA, Marketing",
     "org": "IISWBM",
     "dates": "1998–1999",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/iiswbm-logo.jpeg",
+    "photo": "/images/journey/iiswbm-photo.webp"
   },
   {
     "type": "education",
     "title": "Advanced Management Programme (AMP)",
     "org": "IIM Ahmedabad",
     "dates": "2006",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/iima-logo.jpeg",
+    "photo": "/images/journey/iima-photo.avif"
   },
   {
     "type": "education",
     "title": "Executive Development Programme (EDP)",
     "org": "IIM Bangalore",
     "dates": "2011",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/iimb-logo.jpeg",
+    "photo": "/images/journey/iimb-photo.jpg"
   },
   {
     "type": "career",
@@ -74,13 +84,17 @@
     "title": "Founder",
     "org": "Machhli Baba Fries",
     "dates": "2016–Present",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/mbf-logo.svg",
+    "link": "https://machhlibabafries.com/"
   },
   {
     "type": "career",
     "title": "Founder",
     "org": "QPQuintet",
     "dates": "2026–Present",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/qpquintet-logo.svg",
+    "link": "https://qpquintet.ca"
   }
 ]

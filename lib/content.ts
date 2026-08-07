@@ -10,6 +10,12 @@ export interface JourneyEntry {
   org: string;
   dates: string;
   description: string;
+  /** Path under /images/journey/ - institutional mark, shown object-contain. */
+  logo?: string;
+  /** Path under /images/journey/ - education entries only, shown object-cover. */
+  photo?: string;
+  /** External URL - founder entries only, pairs with logo as a clickable link. */
+  link?: string;
 }
 
 export type StudentResourceType = "lecture" | "resource" | "affiliation";
