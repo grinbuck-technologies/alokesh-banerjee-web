@@ -99,17 +99,17 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
   }
 
   // Founder ventures that own one or more brands: every brand logo renders
-  // at the same size, right-aligned and clickable through to the venture's
-  // site - equal weight, not a big parent mark with smaller ones under it.
-  // A bare logo doesn't otherwise signal it's a link, so a subtle hover
-  // shift stands in for that.
+  // at the same size, stacked vertically, right-aligned and clickable
+  // through to the venture's site - equal weight, not a big parent mark
+  // with smaller ones under it. A bare logo doesn't otherwise signal it's
+  // a link, so a subtle hover shift stands in for that.
   if (entry.logos && entry.logos.length > 0) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex-1">
           <EntryText entry={entry} />
         </div>
-        <div className="flex flex-wrap items-start gap-3 sm:shrink-0">
+        <div className="flex flex-col items-end gap-3 sm:shrink-0">
           {entry.logos.map((logoSrc) => (
             <a
               key={logoSrc}
