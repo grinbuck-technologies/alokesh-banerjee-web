@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 
-export default function IntroCurtain() {
+/**
+ * Full-viewport intro overlay. Timing is driven entirely by the CSS
+ * animation in globals.css (including the prefers-reduced-motion
+ * override), not JS state - this just unmounts once that animation
+ * finishes. Replays on every mount by design (see SiteChrome), not
+ * session-gated.
+ */
+export function IntroCurtain() {
   const [finished, setFinished] = useState(false);
 
   if (finished) {

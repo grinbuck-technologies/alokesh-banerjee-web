@@ -17,7 +17,7 @@ interface NavProps {
   onLogoClick?: () => void;
 }
 
-export default function Nav({ onLogoClick }: NavProps) {
+export function Nav({ onLogoClick }: NavProps) {
   const pathname = usePathname();
 
   return (

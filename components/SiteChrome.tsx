@@ -1,10 +1,15 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import Nav from "./Nav";
-import IntroCurtain from "./IntroCurtain";
+import { Nav } from "./Nav";
+import { IntroCurtain } from "./IntroCurtain";
 
-export default function SiteChrome() {
+/**
+ * Coordinates Nav and IntroCurtain so clicking the "AB" logo replays the
+ * curtain: IntroCurtain is keyed by playCount, so bumping it forces a clean
+ * remount/restart instead of stacking overlays on rapid re-clicks.
+ */
+export function SiteChrome() {
   const [playCount, setPlayCount] = useState(0);
 
   const replay = useCallback(() => {
