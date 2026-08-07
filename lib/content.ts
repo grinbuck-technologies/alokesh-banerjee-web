@@ -4,6 +4,14 @@ import bioData from "@/content/bio.json";
 
 export type JourneyEntryType = "education" | "career";
 
+/** A brand launched within a career entry's venture (not its own timeline row). */
+export interface JourneySubBrand {
+  name: string;
+  year: string;
+  /** Path under /images/journey/ - opaque colored-tile lockup, shown object-cover. */
+  logo: string;
+}
+
 export interface JourneyEntry {
   type: JourneyEntryType;
   title: string;
@@ -16,6 +24,10 @@ export interface JourneyEntry {
   photo?: string;
   /** External URL - founder entries only, pairs with logo as a clickable link. */
   link?: string;
+  /** Alternate wordmark shown alongside the primary logo, e.g. a script variant. */
+  secondaryLogo?: string;
+  /** Sub-brands launched under this venture, e.g. product lines. */
+  subBrands?: JourneySubBrand[];
 }
 
 export type StudentResourceType = "lecture" | "resource" | "affiliation";
