@@ -23,7 +23,7 @@
     "org": "IISWBM",
     "dates": "1998–1999",
     "description": "",
-    "logo": "/images/journey/iiswbm-logo.jpeg",
+    "logo": "/images/journey/iiswbm-logo.png",
     "photo": "/images/journey/iiswbm-photo.webp"
   },
   {
@@ -32,7 +32,7 @@
     "org": "IIM Ahmedabad",
     "dates": "2006",
     "description": "",
-    "logo": "/images/journey/iima-logo.jpeg",
+    "logo": "/images/journey/iima-logo.svg",
     "photo": "/images/journey/iima-photo.avif"
   },
   {
@@ -41,7 +41,7 @@
     "org": "IIM Bangalore",
     "dates": "2011",
     "description": "",
-    "logo": "/images/journey/iimb-logo.jpeg",
+    "logo": "/images/journey/iimb-logo.webp",
     "photo": "/images/journey/iimb-photo.jpg"
   },
   {
@@ -56,28 +56,32 @@
     "title": "Marketing and Planning Manager",
     "org": "Bridgestone",
     "dates": "1997–2001",
-    "description": "Designed and implemented Bridgestone's marketing plans across India (previously Regional Sales Manager, East & North)."
+    "description": "Designed and implemented Bridgestone's marketing plans across India (previously Regional Sales Manager, East & North).",
+    "logo": "/images/journey/bridgestone-logo.png"
   },
   {
     "type": "career",
     "title": "Regional Sales Manager, East",
     "org": "Lafarge",
     "dates": "2001–2003",
-    "description": ""
+    "description": "",
+    "logo": "/images/journey/lafarge-logo.webp"
   },
   {
     "type": "career",
     "title": "Chief – Marketing",
     "org": "Lafarge",
     "dates": "2003–2006",
-    "description": "Led the innovation of \"Concreto,\" a premium offering that grew the bottom line by 20%; led a team of ten in setting marketing strategy, brand communication, and R&D liaison for new products."
+    "description": "Led the innovation of \"Concreto,\" a premium offering that grew the bottom line by 20%; led a team of ten in setting marketing strategy, brand communication, and R&D liaison for new products.",
+    "logo": "/images/journey/lafarge-logo.webp"
   },
   {
     "type": "career",
     "title": "",
     "org": "United Spirits / Diageo",
     "dates": "2006–2016",
-    "description": "AVP Marketing & Board Director of United Mohun Bagan Football Team, National Head of Customer Marketing, and Head of North East India"
+    "description": "AVP Marketing & Board Director of United Mohun Bagan Football Team, National Head of Customer Marketing, and Head of North East India",
+    "logo": "/images/journey/unitedspirits-logo.png"
   },
   {
     "type": "career",

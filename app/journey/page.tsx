@@ -111,17 +111,39 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
           href={entry.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative h-16 w-16 shrink-0 self-start transition hover:scale-105 hover:opacity-80"
+          className="relative h-16 w-16 shrink-0 self-start transition hover:scale-105 hover:opacity-80 sm:h-24 sm:w-24"
         >
           <Image
             src={entry.logo}
             alt={`${entry.org} logo`}
             fill
-            sizes="64px"
+            sizes="(min-width: 640px) 96px, 64px"
             unoptimized={isSvg(entry.logo)}
             className="object-contain"
           />
         </a>
+      </div>
+    );
+  }
+
+  // Career entries with just a company logo (no photo, not the user's own
+  // venture): same left position as education, not clickable.
+  if (entry.logo) {
+    return (
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+        <div className="relative h-12 w-12 shrink-0">
+          <Image
+            src={entry.logo}
+            alt={`${entry.org} logo`}
+            fill
+            sizes="48px"
+            unoptimized={isSvg(entry.logo)}
+            className="object-contain"
+          />
+        </div>
+        <div className="flex-1">
+          <EntryText entry={entry} />
+        </div>
       </div>
     );
   }
