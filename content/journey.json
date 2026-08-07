@@ -64,7 +64,7 @@
     "title": "Regional Sales Manager, East",
     "org": "Lafarge",
     "dates": "2001–2003",
-    "description": "",
+    "description": "Directed commercial operations and trade distribution networks across the Eastern region. Spearheaded strategic market expansion, built high-performing sales teams, and established robust dealer partnerships to drive regional revenue growth.",
     "logo": "/images/journey/lafarge-logo.webp"
   },
   {
@@ -72,7 +72,7 @@
     "title": "Chief – Marketing",
     "org": "Lafarge",
     "dates": "2003–2006",
-    "description": "Led the innovation of \"Concreto,\" a premium offering that grew the bottom line by 20%; led a team of ten in setting marketing strategy, brand communication, and R&D liaison for new products.",
+    "description": "Led the innovation and rollout of \"Concreto,\" a premium offering that grew the bottom line by 20%. Managed a direct team of ten across marketing strategy, brand communication, agency partnerships, and R&D liaison for new product development.",
     "logo": "/images/journey/lafarge-logo.webp"
   },
   {
@@ -80,7 +80,7 @@
     "title": "",
     "org": "United Spirits / Diageo",
     "dates": "2006–2016",
-    "description": "AVP Marketing & Board Director of United Mohun Bagan Football Team, National Head of Customer Marketing, and Head of North East India",
+    "description": "Oversaw key national customer marketing strategies and commercial leadership across North East India. Served on the Board of Directors for the United Mohun Bagan Football Team, leveraging sports marketing and brand management to scale brand presence and market share across key demographics.",
     "logo": "/images/journey/unitedspirits-logo.png"
   },
   {
@@ -88,16 +88,29 @@
     "title": "Founder",
     "org": "Machhli Baba Fries",
     "dates": "2016–Present",
-    "description": "",
+    "description": "From a single bold idea to a thriving culinary empire — built and scaled a multi-brand food and beverage footprint that's redefined how Kolkata eats on the go. Launched Calcutta Cravings in 2018, bottling the city's most beloved street-food soul into an artisanal, unmistakably craveable brand — then, in 2024, unveiled Chou Zhang, a bold leap into premium Oriental delicacies that brought a whole new flavor language to the table. Thirteen stores strong across Kolkata and still growing, this isn't just a food business — it's a movement.",
     "logo": "/images/journey/mbf-logo.svg",
-    "link": "https://machhlibabafries.com/"
+    "secondaryLogo": "/images/journey/mbf-bengali-logo.png",
+    "link": "https://machhlibabafries.com/",
+    "subBrands": [
+      {
+        "name": "Calcutta Cravings",
+        "year": "2018",
+        "logo": "/images/journey/calcutta-cravings-logo-yellow.png"
+      },
+      {
+        "name": "Chou Zhang",
+        "year": "2024",
+        "logo": "/images/journey/chou-zhang-logo-red.png"
+      }
+    ]
   },
   {
     "type": "career",
     "title": "Founder",
     "org": "QPQuintet",
     "dates": "2026–Present",
-    "description": "",
+    "description": "Headquartered in Victoria, British Columbia, as a joint venture with QP Quintet Enterprises holding a 66% equity stake. Directing cross-border strategy and establishing a two-way trade corridor connecting Canada with global markets. Capitalizing on emerging bilateral economic frameworks — including negotiations under the Canada–India Comprehensive Economic Partnership Agreement (CEPA) — to facilitate market entry, supply chain integration, and export-import operations across consumer goods and trade sectors.",
     "logo": "/images/journey/qpquintet-logo.svg",
     "link": "https://qpquintet.ca"
   }
