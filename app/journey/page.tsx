@@ -98,65 +98,36 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
     );
   }
 
-  // Founder ventures: logo (plus an optional secondary wordmark) right-
-  // aligned and clickable through to the venture's site. A bare logo
-  // doesn't otherwise signal it's a link, so a subtle hover shift stands in
-  // for that. Sub-brands launched under the venture show as small badges
-  // beneath the description - "here's what's under this" rather than new
-  // timeline rows of their own.
-  if (entry.logo && entry.link) {
+  // Founder ventures that own one or more brands: every brand logo renders
+  // at the same size, right-aligned and clickable through to the venture's
+  // site - equal weight, not a big parent mark with smaller ones under it.
+  // A bare logo doesn't otherwise signal it's a link, so a subtle hover
+  // shift stands in for that.
+  if (entry.logos && entry.logos.length > 0) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex-1">
           <EntryText entry={entry} />
-          {entry.subBrands && entry.subBrands.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-4">
-              {entry.subBrands.map((brand) => (
-                <div key={brand.name} className="flex items-center gap-2">
-                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md ring-1 ring-foreground/10">
-                    <Image
-                      src={brand.logo}
-                      alt={`${brand.name} logo`}
-                      fill
-                      sizes="40px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <span className="text-sm text-foreground/70">
-                    {brand.name} <span className="text-foreground/40">({brand.year})</span>
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
-        <div className="flex shrink-0 items-start gap-2">
-          <a
-            href={entry.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative h-16 w-16 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-24 sm:w-24"
-          >
-            <Image
-              src={entry.logo}
-              alt={`${entry.org} logo`}
-              fill
-              sizes="(min-width: 640px) 96px, 64px"
-              unoptimized={isSvg(entry.logo)}
-              className="object-contain"
-            />
-          </a>
-          {entry.secondaryLogo && (
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md ring-1 ring-foreground/10 sm:h-14 sm:w-14">
+        <div className="flex flex-wrap items-start gap-3 sm:shrink-0">
+          {entry.logos.map((logoSrc) => (
+            <a
+              key={logoSrc}
+              href={entry.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative h-14 w-14 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-20 sm:w-20"
+            >
               <Image
-                src={entry.secondaryLogo}
-                alt={`${entry.org} secondary logo`}
+                src={logoSrc}
+                alt={`${entry.org} brand logo`}
                 fill
-                sizes="56px"
-                className="object-cover"
+                sizes="(min-width: 640px) 80px, 56px"
+                unoptimized={isSvg(logoSrc)}
+                className="object-contain"
               />
-            </div>
-          )}
+            </a>
+          ))}
         </div>
       </div>
     );

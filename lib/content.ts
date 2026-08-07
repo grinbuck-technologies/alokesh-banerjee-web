@@ -4,30 +4,20 @@ import bioData from "@/content/bio.json";
 
 export type JourneyEntryType = "education" | "career";
 
-/** A brand launched within a career entry's venture (not its own timeline row). */
-export interface JourneySubBrand {
-  name: string;
-  year: string;
-  /** Path under /images/journey/ - opaque colored-tile lockup, shown object-cover. */
-  logo: string;
-}
-
 export interface JourneyEntry {
   type: JourneyEntryType;
   title: string;
   org: string;
   dates: string;
   description: string;
-  /** Path under /images/journey/ - institutional mark, shown object-contain. */
+  /** Path under /images/journey/ - single institutional mark, shown object-contain. */
   logo?: string;
   /** Path under /images/journey/ - education entries only, shown object-cover. */
   photo?: string;
-  /** External URL - founder entries only, pairs with logo as a clickable link. */
+  /** External URL - founder entries only, pairs with logo(s) as a clickable link. */
   link?: string;
-  /** Alternate wordmark shown alongside the primary logo, e.g. a script variant. */
-  secondaryLogo?: string;
-  /** Sub-brands launched under this venture, e.g. product lines. */
-  subBrands?: JourneySubBrand[];
+  /** Multiple equal-weight brand marks for an entity that owns several brands - founder entries only, replaces `logo` when used. */
+  logos?: string[];
 }
 
 export type StudentResourceType = "lecture" | "resource" | "affiliation";

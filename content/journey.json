@@ -85,33 +85,24 @@
   },
   {
     "type": "career",
-    "title": "Founder",
-    "org": "Machhli Baba Fries",
+    "title": "Co-Founder",
+    "org": "Machhli Baba Foods LLP",
     "dates": "2016–Present",
     "description": "From a single bold idea to a thriving culinary empire — built and scaled a multi-brand food and beverage footprint that's redefined how Kolkata eats on the go. Launched Calcutta Cravings in 2018, bottling the city's most beloved street-food soul into an artisanal, unmistakably craveable brand — then, in 2024, unveiled Chou Zhang, a bold leap into premium Oriental delicacies that brought a whole new flavor language to the table. Thirteen stores strong across Kolkata and still growing, this isn't just a food business — it's a movement.",
-    "logo": "/images/journey/mbf-logo.svg",
-    "secondaryLogo": "/images/journey/mbf-bengali-logo.png",
     "link": "https://machhlibabafries.com/",
-    "subBrands": [
-      {
-        "name": "Calcutta Cravings",
-        "year": "2018",
-        "logo": "/images/journey/calcutta-cravings-logo-yellow.png"
-      },
-      {
-        "name": "Chou Zhang",
-        "year": "2024",
-        "logo": "/images/journey/chou-zhang-logo-red.png"
-      }
+    "logos": [
+      "/images/journey/mbf-logo.svg",
+      "/images/journey/calcutta-cravings-logo-yellow.png",
+      "/images/journey/chou-zhang-logo-red.png"
     ]
   },
   {
     "type": "career",
-    "title": "Founder",
-    "org": "QPQuintet",
+    "title": "Co-Founder",
+    "org": "QP Quintet Enterprises Private Limited & QP Quintet Ventures Canada Inc.",
     "dates": "2026–Present",
     "description": "Headquartered in Victoria, British Columbia, as a joint venture with QP Quintet Enterprises holding a 66% equity stake. Directing cross-border strategy and establishing a two-way trade corridor connecting Canada with global markets. Capitalizing on emerging bilateral economic frameworks — including negotiations under the Canada–India Comprehensive Economic Partnership Agreement (CEPA) — to facilitate market entry, supply chain integration, and export-import operations across consumer goods and trade sectors.",
-    "logo": "/images/journey/qpquintet-logo.svg",
-    "link": "https://qpquintet.ca"
+    "link": "https://qpquintet.ca",
+    "logos": ["/images/journey/qpquintet-logo.svg"]
   }
 ]
