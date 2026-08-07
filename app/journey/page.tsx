@@ -72,12 +72,12 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
   if (entry.logo && entry.photo) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
-        <div className="relative h-16 w-16 shrink-0 sm:h-28 sm:w-28">
+        <div className="relative h-12 w-12 shrink-0">
           <Image
             src={entry.logo}
             alt={`${entry.org} logo`}
             fill
-            sizes="(min-width: 640px) 112px, 64px"
+            sizes="48px"
             unoptimized={isSvg(entry.logo)}
             className="object-contain"
           />
@@ -116,13 +116,13 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
               href={entry.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative h-16 w-16 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-28 sm:w-28"
+              className="relative h-11 w-11 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-20 sm:w-20"
             >
               <Image
                 src={logoSrc}
                 alt={`${entry.org} brand logo`}
                 fill
-                sizes="(min-width: 640px) 112px, 64px"
+                sizes="(min-width: 640px) 80px, 44px"
                 unoptimized={isSvg(logoSrc)}
                 className="object-contain"
               />
@@ -138,12 +138,12 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
   if (entry.logo) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
-        <div className="relative h-16 w-16 shrink-0 sm:h-28 sm:w-28">
+        <div className="relative h-12 w-12 shrink-0">
           <Image
             src={entry.logo}
             alt={`${entry.org} logo`}
             fill
-            sizes="(min-width: 640px) 112px, 64px"
+            sizes="48px"
             unoptimized={isSvg(entry.logo)}
             className="object-contain"
           />
