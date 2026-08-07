@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getBio } from "@/lib/content";
 
 const TEXT_LINKS: Record<string, { href: string; external: boolean }> = {
-  QPQuintet: { href: "https://qpquintet.ca", external: true },
+  "QP Quintet": { href: "https://qpquintet.ca", external: true },
   "Machhli Baba Fries": { href: "https://machhlibabafries.com/", external: true },
   "For My Students": { href: "/for-my-students", external: false },
 };
