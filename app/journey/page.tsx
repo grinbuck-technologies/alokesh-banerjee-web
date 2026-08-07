@@ -72,12 +72,12 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
   if (entry.logo && entry.photo) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
-        <div className="relative h-12 w-12 shrink-0">
+        <div className="relative h-16 w-16 shrink-0 sm:h-28 sm:w-28">
           <Image
             src={entry.logo}
             alt={`${entry.org} logo`}
             fill
-            sizes="48px"
+            sizes="(min-width: 640px) 112px, 64px"
             unoptimized={isSvg(entry.logo)}
             className="object-contain"
           />
@@ -109,20 +109,20 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
         <div className="flex-1">
           <EntryText entry={entry} />
         </div>
-        <div className="flex flex-col items-end gap-3 sm:shrink-0">
+        <div className="flex flex-col items-end gap-4 sm:shrink-0">
           {entry.logos.map((logoSrc) => (
             <a
               key={logoSrc}
               href={entry.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative h-14 w-14 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-20 sm:w-20"
+              className="relative h-16 w-16 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-28 sm:w-28"
             >
               <Image
                 src={logoSrc}
                 alt={`${entry.org} brand logo`}
                 fill
-                sizes="(min-width: 640px) 80px, 56px"
+                sizes="(min-width: 640px) 112px, 64px"
                 unoptimized={isSvg(logoSrc)}
                 className="object-contain"
               />
@@ -138,12 +138,12 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
   if (entry.logo) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
-        <div className="relative h-12 w-12 shrink-0">
+        <div className="relative h-16 w-16 shrink-0 sm:h-28 sm:w-28">
           <Image
             src={entry.logo}
             alt={`${entry.org} logo`}
             fill
-            sizes="48px"
+            sizes="(min-width: 640px) 112px, 64px"
             unoptimized={isSvg(entry.logo)}
             className="object-contain"
           />
