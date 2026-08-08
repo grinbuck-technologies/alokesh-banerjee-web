@@ -101,29 +101,30 @@ function JourneyEntryRow({ entry }: { entry: JourneyEntry }) {
   // Founder ventures that own one or more brands: every brand logo renders
   // at the same size, stacked vertically, right-aligned and clickable
   // through to the venture's site - equal weight, not a big parent mark
-  // with smaller ones under it. A bare logo doesn't otherwise signal it's
-  // a link, so a subtle hover shift stands in for that.
+  // with smaller ones under it. Text and logos stay side-by-side even on
+  // mobile, and the ring/card background is a persistent link affordance
+  // (hover scale/opacity is a bonus for mouse users, not the only cue).
   if (entry.logos && entry.logos.length > 0) {
     return (
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <div className="flex-1">
+      <div className="flex flex-row items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
           <EntryText entry={entry} />
         </div>
-        <div className="flex flex-col items-end gap-4 sm:shrink-0">
-          {entry.logos.map((logoSrc) => (
+        <div className="flex shrink-0 flex-col items-end gap-3 sm:gap-4">
+          {entry.logos.map((logo) => (
             <a
-              key={logoSrc}
+              key={logo.src}
               href={entry.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative h-11 w-11 shrink-0 transition hover:scale-105 hover:opacity-80 sm:h-20 sm:w-20"
+              className="relative h-12 w-12 shrink-0 rounded-lg bg-foreground/[0.04] p-2 ring-1 ring-foreground/15 transition hover:scale-105 hover:opacity-80 hover:ring-accent/40 sm:h-28 sm:w-28 sm:p-3"
             >
               <Image
-                src={logoSrc}
-                alt={`${entry.org} brand logo`}
+                src={logo.src}
+                alt={logo.alt}
                 fill
-                sizes="(min-width: 640px) 80px, 44px"
-                unoptimized={isSvg(logoSrc)}
+                sizes="(min-width: 640px) 112px, 48px"
+                unoptimized={isSvg(logo.src)}
                 className="object-contain"
               />
             </a>

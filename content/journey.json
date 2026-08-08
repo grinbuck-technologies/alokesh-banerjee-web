@@ -92,9 +92,12 @@
     "description": "From a single bold idea to a thriving culinary empire — built and scaled a multi-brand food and beverage footprint that's redefined how Kolkata eats on the go. Launched Calcutta Cravings in 2018, bottling the city's most beloved street-food soul into an artisanal, unmistakably craveable brand — then, in 2024, unveiled Chou Zhang, a bold leap into premium Oriental delicacies that brought a whole new flavor language to the table. Thirteen stores strong across Kolkata and still growing, this isn't just a food business — it's a movement.",
     "link": "https://machhlibabafries.com/",
     "logos": [
-      "/images/journey/mbf-logo.svg",
-      "/images/journey/calcutta-cravings-logo-yellow.png",
-      "/images/journey/chou-zhang-logo-red.png"
+      { "src": "/images/journey/mbf-logo.svg", "alt": "Machhli Baba Fries logo" },
+      {
+        "src": "/images/journey/calcutta-cravings-logo-yellow.png",
+        "alt": "Calcutta Cravings logo"
+      },
+      { "src": "/images/journey/chou-zhang-logo-red.png", "alt": "Chou Zhang logo" }
     ]
   },
   {
@@ -104,6 +107,9 @@
     "dates": "2026–Present",
     "description": "Headquartered in Victoria, British Columbia, as a joint venture with QP Quintet Enterprises holding a 66% equity stake. Directing cross-border strategy and establishing a two-way trade corridor connecting Canada with global markets. Capitalizing on emerging bilateral economic frameworks — including negotiations under the Canada–India Comprehensive Economic Partnership Agreement (CEPA) — to facilitate market entry, supply chain integration, and export-import operations across consumer goods and trade sectors.",
     "link": "https://qpquintet.ca",
-    "logos": ["/images/journey/qpquintet-logo.svg", "/images/journey/qp-india-logo.svg"]
+    "logos": [
+      { "src": "/images/journey/qpquintet-logo.svg", "alt": "QP Quintet Ventures logo" },
+      { "src": "/images/journey/qp-india-logo.svg", "alt": "QP Quintet Enterprises logo" }
+    ]
   }
 ]

@@ -16,8 +16,8 @@ export interface JourneyEntry {
   photo?: string;
   /** External URL - founder entries only, pairs with logo(s) as a clickable link. */
   link?: string;
-  /** Multiple equal-weight brand marks for an entity that owns several brands - founder entries only, replaces `logo` when used. */
-  logos?: string[];
+  /** Multiple equal-weight brand marks for an entity that owns several brands - founder entries only, replaces `logo` when used. Each needs its own `alt` since they're visually distinct brands, not interchangeable copies of one mark. */
+  logos?: { src: string; alt: string }[];
 }
 
 export type StudentResourceType = "lecture" | "resource" | "affiliation";
