@@ -64,7 +64,7 @@ export default function Home() {
             Alokesh Banerjee
           </h1>
           <p className="text-lg font-medium text-accent">
-            Marketing executive, entrepreneur, and educator
+            Brand builder, innovator, entrepreneur, and educator
           </p>
           <p className="max-w-md text-lg leading-8 text-foreground/90">
             {renderWithTextLinks(firstParagraph)}
